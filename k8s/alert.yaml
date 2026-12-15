@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shortener-alerts
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: shortener
+      rules:
+        - alert: ShortenerPodsDown
+          expr: kube_deployment_status_replicas_available{deployment="shortener"} < 2
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Fewer than 2 shortener pods are available"
