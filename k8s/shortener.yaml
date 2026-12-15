@@ -17,6 +17,11 @@ spec:
           image: ghcr.io/la13thpierre/cicd-pipeline:latest
           ports:
             - containerPort: 3000
+          resources:
+            requests:
+              cpu: 50m
+            limits:
+              cpu: 200m
           readinessProbe:
             httpGet:
               path: /health
